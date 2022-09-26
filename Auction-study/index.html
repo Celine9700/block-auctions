@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Block auction lab · Synthetic data</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f9;color:#142c44;font:15px/1.5 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+main,header div{max-width:1050px;width:92%;margin:auto}
+header{background:#142c44;color:white}
+header div{display:flex;align-items:center;gap:12px;height:58px;font-weight:600;letter-spacing:.03em}
+header small{margin-left:auto;color:#a4f2dc}
+svg{width:27px;height:27px}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.1;letter-spacing:-.04em;margin:27px 0 7px}
+h2{font-size:17px;letter-spacing:-.015em;margin:0}
+p{margin:4px 0;color:#465d72}
+fieldset{display:flex;border:0;padding:0;gap:6px;margin:18px 0}
+input{position:absolute;opacity:0}
+label{flex:0 1 auto;cursor:pointer}
+label span{border:1px solid #b8c6d6;border-radius:8px;background:white;display:block;font-size:14px;font-weight:600;text-align:center;padding:10px 15px;height:100%}
+input:focus-visible + span{outline:3px solid #2263cd;outline-offset:2px}
+input:checked + span{background:#006d61;color:#fff;border-color:#006d61}
+section{border:1px solid #dce3ea;border-radius:13px;margin:14px 0;background:white;overflow:hidden}
+#metrics{display:grid;grid-template-columns:repeat(3,1fr)}
+article{padding:18px 22px}
+article+article{border-left:1px solid #dce3ea}
+strong{font-size:31px;letter-spacing:-.04em;display:block;line-height:1.4}
+article p,.note{font-size:14px}
+#share{display:flex;gap:14px;padding:17px 22px;align-items:center;border-top:1px solid #dce3ea;background:#fcfdff}
+#bars{flex:1}
+.bar{display:grid;grid-template-columns:50px auto 35px;align-items:center;gap:10px;font-size:13px;font-weight:600}
+.rail{background:#e1e9f0;border-radius:4px}
+.rail div{height:9px;border-radius:4px}
+#takeaway{flex:1;margin-left:3%;font-size:14px}
+.heading{padding:14px 22px 9px}
+.scroll{overflow:auto}
+table{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap;font-size:14px}
+th,td{padding:7px 14px;border-top:1px solid #e1e7ee}
+thead th{font-size:13px;background:#edf2f6}
+th:first-child{padding-left:22px;text-align:left}
+td:last-child,th:last-child{padding-right:22px}
+.winner{background:#e0f6ee;color:#005948;font-weight:bold}
+.note{padding:12px 22px 15px;border-top:1px solid #e1e7ee}
+details{margin:18px 0 35px}
+summary{cursor:pointer;font-weight:600}
+details p{font-size:14px;margin:10px 0}
+@media(max-width:760px){
+  #metrics{grid-template-columns:1fr 1fr}
+  article{padding:13px 14px}
+  article:last-child{grid-column:span 2;border-top:1px solid #dce3ea;border-left:0}
+  strong{font-size:26px}h2{font-size:15px}
+  #share{display:block;padding:14px}
+  #takeaway{margin:12px 0 0}
+  .heading,.note{padding:12px 14px}
+  th,td{padding:7px 10px}
+  label{flex:1}label span{padding:10px 5px}
+  header div{font-size:14px;gap:8px}
+}
+</style>
+</head>
+<body>
+<header><div>
+<svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="#92f0d5" stroke-width="2.4"><path d="M2 25L16 31L30 25M2 17L16 23L30 17M2 9L16 2L30 9L16 16Z"/></svg>
+Auction research <small>Synthetic data · Offline</small>
+</div></header>
+<main>
+<h1>Block auction lab</h1>
+<p>What changes when a builder misses four bids? Compare eight fictional slots with the same private values.</p>
+<fieldset aria-label="Builder participation">
+<label><input type="radio" name="scenario" value="all" checked><span>All builders bid</span></label>
+<label><input type="radio" name="scenario" value="limited"><span>Birch skips odd slots</span></label>
+</fieldset>
+<noscript>Enable JavaScript to compare scenarios.</noscript>
+<section aria-label="Auction results" aria-live="polite">
+<div id="metrics"></div>
+<div id="share"><div id="bars"></div><p id="takeaway"></p></div>
+</section>
+<section aria-labelledby="ledger">
+<div class="heading"><h2 id="ledger">Bid ledger</h2>
+<p class="note" style="padding:0;border:0">Each builder cell shows value / bid in credits. A dash marks a missed bid. Scroll across for both prices.</p></div>
+<div class="scroll" tabindex="0" role="region" aria-label="Auction results by slot">
+<table aria-labelledby="ledger"><thead><tr>
+<th scope="col">Slot</th><th scope="col">Aster</th><th scope="col">Birch</th><th scope="col">Cove</th><th scope="col">Winner</th><th scope="col">1st price</th><th scope="col">2nd price</th>
+</tr></thead><tbody id="rows"></tbody></table>
+</div>
+<p class="note">Ties go to the first builder in alphabetical order. In slot 8, Aster and Cove bid 119. Aster wins despite Cove’s higher value.</p>
+</section>
+<details><summary>Methods and limits</summary>
+<p><b>Concentration.</b> The top builder’s share is the largest number of wins divided by eight. The bars show how many slots each builder won.</p>
+<p><b>Allocation efficiency.</b> Sum the winning builders’ private values and divide by the sum of the highest eligible values in each slot. All three builders stay eligible even when Birch skips bidding. This fixed comparison measures the cost of missed participation as well as misallocation.</p>
+<p><b>Proposer revenue.</b> First price uses the winning bid. Second price uses the runner-up bid. Both use identical submitted bids. Repricing illustrates payment arithmetic only. Builders may change their bids under different rules.</p>
+<p>The amounts are invented. No live data, historical Ethereum results, profit estimates or predictions are included.</p>
+</details>
+</main>
+<script src="model.js"></script>
+<script>
+"use strict";
+const pct = n => (100*n).toFixed(1) + "%";
+const base = evaluate();
+const colors = ["#136ca4","#008272","#98572f"];
+function draw(){
+  const limited = document.querySelector("input:checked").value === "limited";
+  const r = limited ? evaluate(true) : base;
+  const leader = builders[r.wins.indexOf(Math.max(...r.wins))];
+  document.querySelector("#metrics").innerHTML = [
+    ["Largest win share",pct(r.top),leader + " won " + Math.max(...r.wins) + " of 8 slots"],
+    ["Proposer revenue",r.first + " credits","First price · " + r.second + " at second price"],
+    ["Allocation efficiency",pct(r.efficiency),r.realized + " of " + r.best + " eligible credits"]
+  ].map(([label,value,detail]) => `<article><h2>${label}</h2><strong>${value}</strong><p>${detail}</p></article>`).join("");
+  document.querySelector("#bars").innerHTML = r.wins.map((n,i) =>
+    `<div class="bar"><span>${builders[i]}</span><div class="rail"><div style="width:${100*n/r.rounds.length}%;background:${colors[i]}"></div></div><span>${n} / 8</span></div>`
+  ).join("");
+  document.querySelector("#takeaway").textContent = limited
+    ? `Aster takes all four slots that Birch skips. First-price revenue falls by ${base.first-r.first} credits and the winners’ total value falls by ${base.realized-r.realized} credits.`
+    : "Birch wins all four odd slots. Switch participation to see how those slots move to another builder.";
+  document.querySelector("#rows").innerHTML = r.rounds.map((row,i) =>
+    `<tr><th scope="row">${i+1}</th>` + row.bids.map(b =>
+      `<td class="${b.id===row.winner ? "winner" : ""}">${b.value} / ${b.bid ?? "—"}</td>`
+    ).join("") + `<td>${builders[row.winner]}</td><td>${row.first}</td><td>${row.second}</td></tr>`
+  ).join("");
+}
+document.querySelector("fieldset").addEventListener("change",draw);
+draw();
+</script>
+</body>
+</html>
