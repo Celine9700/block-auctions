@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src data:">
+<title>Ethereum block auctions</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Ethereum block auctions</h1>
+  <nav role="tablist" aria-label="View">
+    <button role="tab" id="tab-historical" aria-controls="historical" aria-selected="true">Historical</button>
+    <button role="tab" id="tab-simulation" aria-controls="simulation" aria-selected="false" tabindex="-1">Simulation</button>
+  </nav>
+</header>
+<noscript>This page needs JavaScript. The same numbers are in the reports folder as CSV files.</noscript>
+
+<main id="historical" role="tabpanel" aria-labelledby="tab-historical">
+  <p id="h-intro"></p>
+  <form id="filters">
+    <label>Data <select id="f-data"><option value="real">March 2025 week</option><option value="slice">400-slot fixture with a missing day</option></select></label>
+    <label>Period <select id="f-day"></select></label>
+    <label>Withheld relay <select id="f-relay"></select></label>
+    <span class="spacer"></span>
+    <button type="button" id="x-csv">Export rows as CSV</button>
+    <button type="button" id="x-json">Export report as JSON</button>
+  </form>
+  <p id="gap" role="status"></p>
+  <section id="tiles" class="tiles" aria-label="Key figures"></section>
+  <div class="grid">
+    <figure>
+      <figcaption><h2>Wins by builder key</h2><p>Share of matched slots. One operator can use several keys.</p></figcaption>
+      <div id="c-builders"></div>
+      <details><summary>All keys as a table</summary><div class="scroll" id="t-builders"></div></details>
+    </figure>
+    <figure>
+      <figcaption><h2>Day by day</h2><p id="days-note">Largest key’s share of matched slots, and matched slots as a share of usable slots.</p></figcaption>
+      <div id="c-days"></div>
+      <details><summary>Days as a table</summary><div class="scroll" id="t-days"></div></details>
+    </figure>
+  </div>
+  <figure>
+    <figcaption><h2>If one relay were missing</h2><p>Recomputed from scratch without that relay. Changes are in percentage points against all relays, for the chosen period.</p></figcaption>
+    <div class="scroll" id="t-relays"></div>
+  </figure>
+  <div class="grid">
+    <figure>
+      <figcaption><h2>What happened to every slot</h2><p id="slots-note"></p></figcaption>
+      <div class="scroll" id="t-slots"></div>
+    </figure>
+    <figure>
+      <figcaption><h2>What happened to every relay record</h2><p>Before any relay is withheld. Each record has exactly one outcome.</p></figcaption>
+      <div class="scroll" id="t-rows"></div>
+    </figure>
+  </div>
+  <section class="prose">
+    <h2>What this does not show</h2>
+    <ul id="limits"></ul>
+    <p id="source"></p>
+  </section>
+</main>
+
+<main id="simulation" role="tabpanel" aria-labelledby="tab-simulation" hidden>
+  <p><strong>Synthetic.</strong> Invented builders and credits. Both rules face the same values, arrivals and random draws. Results follow from the stipulated behaviour below and say nothing about real builders.</p>
+  <form>
+    <label>Outcome <select id="f-outcome"></select></label>
+    <span class="spacer"></span>
+    <button type="button" id="x-sim">Export all outcomes as CSV</button>
+  </form>
+  <section id="sim-tiles" class="tiles" aria-label="Primary comparison"></section>
+  <figure>
+    <figcaption><h2>Second price minus first price</h2><p id="sim-note"></p></figcaption>
+    <div class="scroll" id="c-sim"></div>
+    <div class="scroll" id="t-sim"></div>
+  </figure>
+  <section class="prose"><h2>Assumed behaviour (hypotheses)</h2><ul id="hypotheses"></ul></section>
+</main>
+<div id="tip" hidden></div>
+<script src="logic.js"></script>
+<script src="data/real.js"></script>
+<script src="data/slice.js"></script>
+<script src="data/simulation.js"></script>
+<script src="view.js"></script>
+</body>
+</html>
