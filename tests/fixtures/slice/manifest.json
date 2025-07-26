@@ -1,0 +1,83 @@
+{
+  "network": "mainnet",
+  "licence": {
+    "data": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://github.com/ethpandaops/xatu-data#license",
+    "attribution": "Xatu dataset, ethPandaOps, used under CC BY 4.0; aggregated and filtered by this study"
+  },
+  "entries": [
+    {
+      "table": "canonical_beacon_block",
+      "day": "2025-03-10",
+      "url": "https://data.ethpandaops.io/xatu/mainnet/databases/default/canonical_beacon_block/2025/3/10.parquet",
+      "status": "present",
+      "bytes": 16471,
+      "sha256": "b72b8dbb2b964067ca76d901f571da1fef301c2698ab50ce945550ce40fcaca3",
+      "etag": null,
+      "last_modified": null,
+      "first_checked_utc": "2026-12-29T06:52:13Z",
+      "reason": "slice of the real partition: slots 11235400 to 11235799"
+    },
+    {
+      "table": "canonical_beacon_block",
+      "day": "2025-03-11",
+      "url": "https://data.ethpandaops.io/xatu/mainnet/databases/default/canonical_beacon_block/2025/3/11.parquet",
+      "status": "present",
+      "bytes": 16765,
+      "sha256": "73077f18364f40cf2e1f6a76ee417427afcdd1097277e211e2234c31c7f7c055",
+      "etag": null,
+      "last_modified": null,
+      "first_checked_utc": "2026-12-29T06:52:14Z",
+      "reason": "slice of the real partition: slots 11235400 to 11235799"
+    },
+    {
+      "table": "canonical_beacon_block",
+      "day": "2025-03-12",
+      "url": "https://data.ethpandaops.io/xatu/mainnet/databases/default/canonical_beacon_block/2025/3/12.parquet",
+      "status": "present",
+      "bytes": 8992,
+      "sha256": "99ea607f5d801b2a0201d52ccb1263c61b7dcdfbbee753ad99e2af7ddd1407b2",
+      "etag": null,
+      "last_modified": null,
+      "first_checked_utc": "2026-12-29T06:52:15Z",
+      "reason": "left out of the fixture on purpose"
+    },
+    {
+      "table": "mev_relay_proposer_payload_delivered",
+      "day": "2025-03-10",
+      "url": "https://data.ethpandaops.io/xatu/mainnet/databases/default/mev_relay_proposer_payload_delivered/2025/3/10.parquet",
+      "status": "present",
+      "bytes": 21310,
+      "sha256": "330c7a7680ba4d7db86dce2423f424920e0e88a4ab001efbc0c92cb9768e6590",
+      "etag": null,
+      "last_modified": null,
+      "first_checked_utc": "2026-12-29T06:52:13Z",
+      "reason": "slice of the real partition: slots 11235400 to 11235799"
+    },
+    {
+      "table": "mev_relay_proposer_payload_delivered",
+      "day": "2025-03-11",
+      "url": "https://data.ethpandaops.io/xatu/mainnet/databases/default/mev_relay_proposer_payload_delivered/2025/3/11.parquet",
+      "status": "present",
+      "bytes": 20068,
+      "sha256": "f930a608b71e8665a1ef39a470fe92d409b54ca1568b0cb065b2c7861e226ee8",
+      "etag": null,
+      "last_modified": null,
+      "first_checked_utc": "2026-12-29T06:52:14Z",
+      "reason": "slice of the real partition: slots 11235400 to 11235799"
+    },
+    {
+      "table": "mev_relay_proposer_payload_delivered",
+      "day": "2025-03-12",
+      "url": "https://data.ethpandaops.io/xatu/mainnet/databases/default/mev_relay_proposer_payload_delivered/2025/3/12.parquet",
+      "status": "absent",
+      "bytes": null,
+      "sha256": null,
+      "etag": null,
+      "last_modified": null,
+      "first_checked_utc": "2026-12-29T06:52:14Z",
+      "reason": "left out of the fixture on purpose"
+    }
+  ]
+}
