@@ -1,0 +1,117 @@
+# Everything that defines the study. Changing this file changes config_sha256 in every output.
+
+[study]
+network = "mainnet"
+first_day = "2025-03-10"   # UTC, inclusive; also the initial complete day
+last_day = "2025-03-16"    # UTC, inclusive
+genesis_time = 1606824023  # beacon chain genesis, Unix seconds; slots last 12 s
+base_url = "https://data.ethpandaops.io/xatu/mainnet/databases/default"
+delivery_table = "mev_relay_proposer_payload_delivered"
+canonical_table = "canonical_beacon_block"
+question = "Which builder keys won the observed relay auctions, and how much does that change if one relay is missing?"
+
+# This collector version wrote value = 0 on every row. Later collectors saw the same
+# (slot, relay, block hash) with a positive value, so its zeros mean "not recorded".
+# `report` stops if a row from a version listed here ever carries a nonzero value.
+value_unrecorded_client_versions = ["v1.0.24-5f6adb7"]
+
+[licence]
+data = "CC BY 4.0"
+url = "https://creativecommons.org/licenses/by/4.0/"
+source = "https://github.com/ethpandaops/xatu-data#license"
+attribution = "Xatu dataset, ethPandaOps, used under CC BY 4.0; aggregated and filtered by this study"
+
+[[excluded_tables]]
+table = "mev_relay_bid_trace"
+reason = "about 2.6 GB for one day, above this study's download budget"
+leaves_unanswered = "losing bids are unobserved: no bid counts, runner-up prices, bid timing, bid shading or entry rates can be estimated from the historical part"
+
+[sim]
+# Declared before the first run. The primary comparison is the only confirmatory one.
+primary_scenario = "baseline"
+primary_outcome = "small_builder_near_best_win_rate"
+small_builder = "Echo"
+near_best_bps = 9500        # "near best": own value >= 95% of the highest eligible value
+first_seed = 1
+seeds = 200
+slots_per_seed = 500
+bootstrap_seed = 20250310
+bootstrap_resamples = 2000
+confidence_bps = 9500
+common_value_max = 1000     # credits, uniform, shared by all builders in a slot
+arrival_window_ms = 12400   # arrival uniform in [0, window)
+bid_cutoff_ms = 12000       # later arrivals miss the slot under every rule
+reserve = 0                 # second-price payment when there is one bidder
+
+hypotheses = [
+  "H1 values: a uniform common part plus an independent uniform private part whose range is larger for larger builders",
+  "H2 first price: each builder shades by a stipulated share of its value plus uniform noise, and larger builders shade more",
+  "H3 second price: each builder bids its value exactly",
+  "H4 entry: a builder enters when its believed win probability times its anticipated margin covers the entry cost; under second price the anticipated margin is a stipulated belief",
+  "H5 nonparticipation: skips are random and independent of values",
+  "H6 coordination (synthetic): of the two named builders, the one with the lower value stays out",
+]
+
+[[sim.builders]]
+name = "Alpha"
+private_value_max = 600
+shade_bps = 1200
+shade_noise_bps = 200
+win_belief_bps = 3500
+second_price_margin_bps = 1500
+
+[[sim.builders]]
+name = "Bravo"
+private_value_max = 600
+shade_bps = 1200
+shade_noise_bps = 200
+win_belief_bps = 3000
+second_price_margin_bps = 1500
+
+[[sim.builders]]
+name = "Charlie"
+private_value_max = 450
+shade_bps = 900
+shade_noise_bps = 200
+win_belief_bps = 1500
+second_price_margin_bps = 600
+
+[[sim.builders]]
+name = "Delta"
+private_value_max = 450
+shade_bps = 900
+shade_noise_bps = 200
+win_belief_bps = 1500
+second_price_margin_bps = 600
+
+[[sim.builders]]
+name = "Echo"
+private_value_max = 300
+shade_bps = 600
+shade_noise_bps = 200
+win_belief_bps = 500
+second_price_margin_bps = 300
+
+[[sim.scenarios]]
+name = "baseline"
+description = "No entry cost; size-dependent shading under first price"
+
+[[sim.scenarios]]
+name = "uniform_shading"
+description = "Every builder shades by the same mean share, without noise"
+uniform_shade_bps = 900
+
+[[sim.scenarios]]
+name = "entry_cost"
+description = "Entering a slot costs 2 credits"
+entry_cost = 2
+
+[[sim.scenarios]]
+name = "nonparticipation"
+description = "Each builder independently skips 20% of slots"
+skip_bps = 2000
+
+[[sim.scenarios]]
+name = "coordinated_pair"
+description = "Synthetic: Alpha and Bravo never bid against each other"
+coordinated = ["Alpha", "Bravo"]
