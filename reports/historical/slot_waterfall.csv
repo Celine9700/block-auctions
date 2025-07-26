@@ -1,0 +1,253 @@
+withheld_relay,day,status,slots
+(none),2025-03-10,conflicting_builder_key,344
+(none),2025-03-10,no_canonical_row,43
+(none),2025-03-10,no_delivery_observed,563
+(none),2025-03-10,win,6250
+(none),2025-03-11,conflicting_builder_key,280
+(none),2025-03-11,no_canonical_row,43
+(none),2025-03-11,no_delivery_observed,587
+(none),2025-03-11,win,6290
+(none),2025-03-12,conflicting_builder_key,278
+(none),2025-03-12,no_canonical_row,40
+(none),2025-03-12,no_delivery_observed,649
+(none),2025-03-12,win,6233
+(none),2025-03-13,conflicting_builder_key,451
+(none),2025-03-13,no_canonical_row,31
+(none),2025-03-13,no_delivery_observed,629
+(none),2025-03-13,win,6089
+(none),2025-03-14,conflicting_builder_key,303
+(none),2025-03-14,no_canonical_row,40
+(none),2025-03-14,no_delivery_observed,654
+(none),2025-03-14,win,6203
+(none),2025-03-15,conflicting_builder_key,289
+(none),2025-03-15,no_canonical_row,31
+(none),2025-03-15,no_delivery_observed,694
+(none),2025-03-15,win,6186
+(none),2025-03-16,conflicting_builder_key,334
+(none),2025-03-16,no_canonical_row,39
+(none),2025-03-16,no_delivery_observed,707
+(none),2025-03-16,win,6120
+Aestus,2025-03-10,conflicting_builder_key,344
+Aestus,2025-03-10,no_canonical_row,43
+Aestus,2025-03-10,no_delivery_observed,569
+Aestus,2025-03-10,win,6244
+Aestus,2025-03-11,conflicting_builder_key,280
+Aestus,2025-03-11,no_canonical_row,43
+Aestus,2025-03-11,no_delivery_observed,595
+Aestus,2025-03-11,win,6282
+Aestus,2025-03-12,conflicting_builder_key,278
+Aestus,2025-03-12,no_canonical_row,40
+Aestus,2025-03-12,no_delivery_observed,657
+Aestus,2025-03-12,win,6225
+Aestus,2025-03-13,conflicting_builder_key,451
+Aestus,2025-03-13,no_canonical_row,31
+Aestus,2025-03-13,no_delivery_observed,632
+Aestus,2025-03-13,win,6086
+Aestus,2025-03-14,conflicting_builder_key,302
+Aestus,2025-03-14,no_canonical_row,40
+Aestus,2025-03-14,no_delivery_observed,657
+Aestus,2025-03-14,win,6201
+Aestus,2025-03-15,conflicting_builder_key,289
+Aestus,2025-03-15,no_canonical_row,31
+Aestus,2025-03-15,no_delivery_observed,697
+Aestus,2025-03-15,win,6183
+Aestus,2025-03-16,conflicting_builder_key,334
+Aestus,2025-03-16,no_canonical_row,39
+Aestus,2025-03-16,no_delivery_observed,711
+Aestus,2025-03-16,win,6116
+Agnostic Gnosis,2025-03-10,conflicting_builder_key,340
+Agnostic Gnosis,2025-03-10,no_canonical_row,43
+Agnostic Gnosis,2025-03-10,no_delivery_observed,573
+Agnostic Gnosis,2025-03-10,win,6244
+Agnostic Gnosis,2025-03-11,conflicting_builder_key,279
+Agnostic Gnosis,2025-03-11,no_canonical_row,43
+Agnostic Gnosis,2025-03-11,no_delivery_observed,604
+Agnostic Gnosis,2025-03-11,win,6274
+Agnostic Gnosis,2025-03-12,conflicting_builder_key,276
+Agnostic Gnosis,2025-03-12,no_canonical_row,40
+Agnostic Gnosis,2025-03-12,no_delivery_observed,672
+Agnostic Gnosis,2025-03-12,win,6212
+Agnostic Gnosis,2025-03-13,conflicting_builder_key,451
+Agnostic Gnosis,2025-03-13,no_canonical_row,31
+Agnostic Gnosis,2025-03-13,no_delivery_observed,635
+Agnostic Gnosis,2025-03-13,win,6083
+Agnostic Gnosis,2025-03-14,conflicting_builder_key,303
+Agnostic Gnosis,2025-03-14,no_canonical_row,40
+Agnostic Gnosis,2025-03-14,no_delivery_observed,661
+Agnostic Gnosis,2025-03-14,win,6196
+Agnostic Gnosis,2025-03-15,conflicting_builder_key,288
+Agnostic Gnosis,2025-03-15,no_canonical_row,31
+Agnostic Gnosis,2025-03-15,no_delivery_observed,705
+Agnostic Gnosis,2025-03-15,win,6176
+Agnostic Gnosis,2025-03-16,conflicting_builder_key,333
+Agnostic Gnosis,2025-03-16,no_canonical_row,39
+Agnostic Gnosis,2025-03-16,no_delivery_observed,717
+Agnostic Gnosis,2025-03-16,win,6111
+BloXroute Max Profit,2025-03-10,conflicting_builder_key,243
+BloXroute Max Profit,2025-03-10,no_canonical_row,43
+BloXroute Max Profit,2025-03-10,no_delivery_observed,964
+BloXroute Max Profit,2025-03-10,win,5950
+BloXroute Max Profit,2025-03-11,conflicting_builder_key,215
+BloXroute Max Profit,2025-03-11,no_canonical_row,43
+BloXroute Max Profit,2025-03-11,no_delivery_observed,1070
+BloXroute Max Profit,2025-03-11,win,5872
+BloXroute Max Profit,2025-03-12,conflicting_builder_key,204
+BloXroute Max Profit,2025-03-12,no_canonical_row,40
+BloXroute Max Profit,2025-03-12,no_delivery_observed,1222
+BloXroute Max Profit,2025-03-12,win,5734
+BloXroute Max Profit,2025-03-13,conflicting_builder_key,328
+BloXroute Max Profit,2025-03-13,no_canonical_row,31
+BloXroute Max Profit,2025-03-13,no_delivery_observed,1079
+BloXroute Max Profit,2025-03-13,win,5762
+BloXroute Max Profit,2025-03-14,conflicting_builder_key,216
+BloXroute Max Profit,2025-03-14,no_canonical_row,40
+BloXroute Max Profit,2025-03-14,no_delivery_observed,1151
+BloXroute Max Profit,2025-03-14,win,5793
+BloXroute Max Profit,2025-03-15,conflicting_builder_key,203
+BloXroute Max Profit,2025-03-15,no_canonical_row,31
+BloXroute Max Profit,2025-03-15,no_delivery_observed,1235
+BloXroute Max Profit,2025-03-15,win,5731
+BloXroute Max Profit,2025-03-16,conflicting_builder_key,258
+BloXroute Max Profit,2025-03-16,no_canonical_row,39
+BloXroute Max Profit,2025-03-16,no_delivery_observed,1231
+BloXroute Max Profit,2025-03-16,win,5672
+BloXroute Regulated,2025-03-10,conflicting_builder_key,296
+BloXroute Regulated,2025-03-10,no_canonical_row,43
+BloXroute Regulated,2025-03-10,no_delivery_observed,777
+BloXroute Regulated,2025-03-10,win,6084
+BloXroute Regulated,2025-03-11,conflicting_builder_key,244
+BloXroute Regulated,2025-03-11,no_canonical_row,43
+BloXroute Regulated,2025-03-11,no_delivery_observed,857
+BloXroute Regulated,2025-03-11,win,6056
+BloXroute Regulated,2025-03-12,conflicting_builder_key,241
+BloXroute Regulated,2025-03-12,no_canonical_row,40
+BloXroute Regulated,2025-03-12,no_delivery_observed,894
+BloXroute Regulated,2025-03-12,win,6025
+BloXroute Regulated,2025-03-13,conflicting_builder_key,401
+BloXroute Regulated,2025-03-13,no_canonical_row,31
+BloXroute Regulated,2025-03-13,no_delivery_observed,849
+BloXroute Regulated,2025-03-13,win,5919
+BloXroute Regulated,2025-03-14,conflicting_builder_key,269
+BloXroute Regulated,2025-03-14,no_canonical_row,40
+BloXroute Regulated,2025-03-14,no_delivery_observed,921
+BloXroute Regulated,2025-03-14,win,5970
+BloXroute Regulated,2025-03-15,conflicting_builder_key,260
+BloXroute Regulated,2025-03-15,no_canonical_row,31
+BloXroute Regulated,2025-03-15,no_delivery_observed,949
+BloXroute Regulated,2025-03-15,win,5960
+BloXroute Regulated,2025-03-16,conflicting_builder_key,301
+BloXroute Regulated,2025-03-16,no_canonical_row,39
+BloXroute Regulated,2025-03-16,no_delivery_observed,976
+BloXroute Regulated,2025-03-16,win,5884
+Flashbots,2025-03-10,conflicting_builder_key,334
+Flashbots,2025-03-10,no_canonical_row,43
+Flashbots,2025-03-10,no_delivery_observed,637
+Flashbots,2025-03-10,win,6186
+Flashbots,2025-03-11,conflicting_builder_key,267
+Flashbots,2025-03-11,no_canonical_row,43
+Flashbots,2025-03-11,no_delivery_observed,656
+Flashbots,2025-03-11,win,6234
+Flashbots,2025-03-12,conflicting_builder_key,261
+Flashbots,2025-03-12,no_canonical_row,40
+Flashbots,2025-03-12,no_delivery_observed,728
+Flashbots,2025-03-12,win,6171
+Flashbots,2025-03-13,conflicting_builder_key,437
+Flashbots,2025-03-13,no_canonical_row,31
+Flashbots,2025-03-13,no_delivery_observed,701
+Flashbots,2025-03-13,win,6031
+Flashbots,2025-03-14,conflicting_builder_key,297
+Flashbots,2025-03-14,no_canonical_row,40
+Flashbots,2025-03-14,no_delivery_observed,715
+Flashbots,2025-03-14,win,6148
+Flashbots,2025-03-15,conflicting_builder_key,279
+Flashbots,2025-03-15,no_canonical_row,31
+Flashbots,2025-03-15,no_delivery_observed,762
+Flashbots,2025-03-15,win,6128
+Flashbots,2025-03-16,conflicting_builder_key,324
+Flashbots,2025-03-16,no_canonical_row,39
+Flashbots,2025-03-16,no_delivery_observed,765
+Flashbots,2025-03-16,win,6072
+Manifold,2025-03-10,conflicting_builder_key,344
+Manifold,2025-03-10,no_canonical_row,43
+Manifold,2025-03-10,no_delivery_observed,563
+Manifold,2025-03-10,win,6250
+Manifold,2025-03-11,conflicting_builder_key,280
+Manifold,2025-03-11,no_canonical_row,43
+Manifold,2025-03-11,no_delivery_observed,587
+Manifold,2025-03-11,win,6290
+Manifold,2025-03-12,conflicting_builder_key,278
+Manifold,2025-03-12,no_canonical_row,40
+Manifold,2025-03-12,no_delivery_observed,649
+Manifold,2025-03-12,win,6233
+Manifold,2025-03-13,conflicting_builder_key,451
+Manifold,2025-03-13,no_canonical_row,31
+Manifold,2025-03-13,no_delivery_observed,629
+Manifold,2025-03-13,win,6089
+Manifold,2025-03-14,conflicting_builder_key,303
+Manifold,2025-03-14,no_canonical_row,40
+Manifold,2025-03-14,no_delivery_observed,654
+Manifold,2025-03-14,win,6203
+Manifold,2025-03-15,conflicting_builder_key,289
+Manifold,2025-03-15,no_canonical_row,31
+Manifold,2025-03-15,no_delivery_observed,695
+Manifold,2025-03-15,win,6185
+Manifold,2025-03-16,conflicting_builder_key,334
+Manifold,2025-03-16,no_canonical_row,39
+Manifold,2025-03-16,no_delivery_observed,707
+Manifold,2025-03-16,win,6120
+Titan Relay,2025-03-10,conflicting_builder_key,329
+Titan Relay,2025-03-10,no_canonical_row,43
+Titan Relay,2025-03-10,no_delivery_observed,769
+Titan Relay,2025-03-10,win,6059
+Titan Relay,2025-03-11,conflicting_builder_key,268
+Titan Relay,2025-03-11,no_canonical_row,43
+Titan Relay,2025-03-11,no_delivery_observed,819
+Titan Relay,2025-03-11,win,6070
+Titan Relay,2025-03-12,conflicting_builder_key,273
+Titan Relay,2025-03-12,no_canonical_row,40
+Titan Relay,2025-03-12,no_delivery_observed,904
+Titan Relay,2025-03-12,win,5983
+Titan Relay,2025-03-13,conflicting_builder_key,446
+Titan Relay,2025-03-13,no_canonical_row,31
+Titan Relay,2025-03-13,no_delivery_observed,819
+Titan Relay,2025-03-13,win,5904
+Titan Relay,2025-03-14,conflicting_builder_key,301
+Titan Relay,2025-03-14,no_canonical_row,40
+Titan Relay,2025-03-14,no_delivery_observed,854
+Titan Relay,2025-03-14,win,6005
+Titan Relay,2025-03-15,conflicting_builder_key,287
+Titan Relay,2025-03-15,no_canonical_row,31
+Titan Relay,2025-03-15,no_delivery_observed,888
+Titan Relay,2025-03-15,win,5994
+Titan Relay,2025-03-16,conflicting_builder_key,329
+Titan Relay,2025-03-16,no_canonical_row,39
+Titan Relay,2025-03-16,no_delivery_observed,905
+Titan Relay,2025-03-16,win,5927
+Ultra Sound,2025-03-10,conflicting_builder_key,93
+Ultra Sound,2025-03-10,no_canonical_row,43
+Ultra Sound,2025-03-10,no_delivery_observed,2501
+Ultra Sound,2025-03-10,win,4563
+Ultra Sound,2025-03-11,conflicting_builder_key,86
+Ultra Sound,2025-03-11,no_canonical_row,43
+Ultra Sound,2025-03-11,no_delivery_observed,2489
+Ultra Sound,2025-03-11,win,4582
+Ultra Sound,2025-03-12,conflicting_builder_key,71
+Ultra Sound,2025-03-12,no_canonical_row,40
+Ultra Sound,2025-03-12,no_delivery_observed,2461
+Ultra Sound,2025-03-12,win,4628
+Ultra Sound,2025-03-13,conflicting_builder_key,79
+Ultra Sound,2025-03-13,no_canonical_row,31
+Ultra Sound,2025-03-13,no_delivery_observed,2543
+Ultra Sound,2025-03-13,win,4547
+Ultra Sound,2025-03-14,conflicting_builder_key,53
+Ultra Sound,2025-03-14,no_canonical_row,40
+Ultra Sound,2025-03-14,no_delivery_observed,2628
+Ultra Sound,2025-03-14,win,4479
+Ultra Sound,2025-03-15,conflicting_builder_key,48
+Ultra Sound,2025-03-15,no_canonical_row,31
+Ultra Sound,2025-03-15,no_delivery_observed,2514
+Ultra Sound,2025-03-15,win,4607
+Ultra Sound,2025-03-16,conflicting_builder_key,45
+Ultra Sound,2025-03-16,no_canonical_row,39
+Ultra Sound,2025-03-16,no_delivery_observed,2620
+Ultra Sound,2025-03-16,win,4496

@@ -1,0 +1,922 @@
+{
+  "label": "synthetic",
+  "config_sha256": "bedeedd5f0f2afe50a20f28fe18db9554e89db0969db83e2f4c1ca294ca7523d",
+  "config": {
+    "arrival_window_ms": 12400,
+    "bid_cutoff_ms": 12000,
+    "bootstrap_resamples": 2000,
+    "bootstrap_seed": 20250310,
+    "builders": [
+      {
+        "name": "Alpha",
+        "private_value_max": 600,
+        "second_price_margin_bps": 1500,
+        "shade_bps": 1200,
+        "shade_noise_bps": 200,
+        "win_belief_bps": 3500
+      },
+      {
+        "name": "Bravo",
+        "private_value_max": 600,
+        "second_price_margin_bps": 1500,
+        "shade_bps": 1200,
+        "shade_noise_bps": 200,
+        "win_belief_bps": 3000
+      },
+      {
+        "name": "Charlie",
+        "private_value_max": 450,
+        "second_price_margin_bps": 600,
+        "shade_bps": 900,
+        "shade_noise_bps": 200,
+        "win_belief_bps": 1500
+      },
+      {
+        "name": "Delta",
+        "private_value_max": 450,
+        "second_price_margin_bps": 600,
+        "shade_bps": 900,
+        "shade_noise_bps": 200,
+        "win_belief_bps": 1500
+      },
+      {
+        "name": "Echo",
+        "private_value_max": 300,
+        "second_price_margin_bps": 300,
+        "shade_bps": 600,
+        "shade_noise_bps": 200,
+        "win_belief_bps": 500
+      }
+    ],
+    "common_value_max": 1000,
+    "confidence_bps": 9500,
+    "first_seed": 1,
+    "hypotheses": [
+      "H1 values: a uniform common part plus an independent uniform private part whose range is larger for larger builders",
+      "H2 first price: each builder shades by a stipulated share of its value plus uniform noise, and larger builders shade more",
+      "H3 second price: each builder bids its value exactly",
+      "H4 entry: a builder enters when its believed win probability times its anticipated margin covers the entry cost; under second price the anticipated margin is a stipulated belief",
+      "H5 nonparticipation: skips are random and independent of values",
+      "H6 coordination (synthetic): of the two named builders, the one with the lower value stays out"
+    ],
+    "near_best_bps": 9500,
+    "primary_outcome": "small_builder_near_best_win_rate",
+    "primary_scenario": "baseline",
+    "reserve": 0,
+    "scenarios": [
+      {
+        "coordinated": [],
+        "description": "No entry cost; size-dependent shading under first price",
+        "entry_cost": 0,
+        "name": "baseline",
+        "skip_bps": 0,
+        "uniform_shade_bps": null
+      },
+      {
+        "coordinated": [],
+        "description": "Every builder shades by the same mean share, without noise",
+        "entry_cost": 0,
+        "name": "uniform_shading",
+        "skip_bps": 0,
+        "uniform_shade_bps": 900
+      },
+      {
+        "coordinated": [],
+        "description": "Entering a slot costs 2 credits",
+        "entry_cost": 2,
+        "name": "entry_cost",
+        "skip_bps": 0,
+        "uniform_shade_bps": null
+      },
+      {
+        "coordinated": [],
+        "description": "Each builder independently skips 20% of slots",
+        "entry_cost": 0,
+        "name": "nonparticipation",
+        "skip_bps": 2000,
+        "uniform_shade_bps": null
+      },
+      {
+        "coordinated": [
+          "Alpha",
+          "Bravo"
+        ],
+        "description": "Synthetic: Alpha and Bravo never bid against each other",
+        "entry_cost": 0,
+        "name": "coordinated_pair",
+        "skip_bps": 0,
+        "uniform_shade_bps": null
+      }
+    ],
+    "seeds": 200,
+    "slots_per_seed": 500,
+    "small_builder": "Echo"
+  },
+  "scenarios": [
+    {
+      "name": "baseline",
+      "description": "No entry cost; size-dependent shading under first price",
+      "totals": {
+        "first_price": {
+          "slots": 100000,
+          "sold": 100000,
+          "payments": 83002374,
+          "realized_value": 92978022,
+          "best_eligible_value": 93546261,
+          "builder_slots": 500000,
+          "submitted_bids": 484094,
+          "near_best_slots": 4229,
+          "near_best_wins": 3585,
+          "near_best_abstentions": 134,
+          "wins": [
+            32001,
+            31778,
+            15855,
+            15888,
+            4478
+          ]
+        },
+        "second_price": {
+          "slots": 100000,
+          "sold": 100000,
+          "payments": 81136538,
+          "realized_value": 93150448,
+          "best_eligible_value": 93546261,
+          "builder_slots": 500000,
+          "submitted_bids": 484094,
+          "near_best_slots": 4229,
+          "near_best_wins": 2199,
+          "near_best_abstentions": 134,
+          "wins": [
+            34908,
+            34641,
+            13938,
+            14000,
+            2513
+          ]
+        },
+        "repriced": {
+          "slots": 100000,
+          "sold": 100000,
+          "payments": 73180964,
+          "realized_value": 92978022,
+          "best_eligible_value": 93546261,
+          "builder_slots": 500000,
+          "submitted_bids": 484094,
+          "near_best_slots": 4229,
+          "near_best_wins": 3585,
+          "near_best_abstentions": 134,
+          "wins": [
+            32001,
+            31778,
+            15855,
+            15888,
+            4478
+          ]
+        }
+      },
+      "comparisons": [
+        {
+          "outcome": "small_builder_near_best_win_rate",
+          "first_price": {
+            "num": "3585",
+            "den": "4229",
+            "value": 0.8477181366753369
+          },
+          "second_price": {
+            "num": "2199",
+            "den": "4229",
+            "value": 0.5199810829983448
+          },
+          "difference": -0.3277370536769922,
+          "interval": [
+            -0.3416529314810454,
+            -0.31492225574379207
+          ],
+          "seeds_with_zero_denominator": 0
+        },
+        {
+          "outcome": "participation_rate",
+          "first_price": {
+            "num": "484094",
+            "den": "500000",
+            "value": 0.968188
+          },
+          "second_price": {
+            "num": "484094",
+            "den": "500000",
+            "value": 0.968188
+          },
+          "difference": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "seeds_with_zero_denominator": 0
+        },
+        {
+          "outcome": "payment_per_slot",
+          "first_price": {
+            "num": "83002374",
+            "den": "100000",
+            "value": 830.02374
+          },
+          "second_price": {
+            "num": "81136538",
+            "den": "100000",
+            "value": 811.36538
+          },
+          "difference": -18.65836,
+          "interval": [
+            -19.17825,
+            -18.17221
+          ],
+          "seeds_with_zero_denominator": 0
+        },
+        {
+          "outcome": "allocation_efficiency",
+          "first_price": {
+            "num": "92978022",
+            "den": "93546261",
+            "value": 0.9939255829797409
+          },
+          "second_price": {
+            "num": "93150448",
+            "den": "93546261",
+            "value": 0.995768799353723
+          },
+          "difference": 0.0018432163739820664,
+          "interval": [
+            0.0017951542826005523,
+            0.0018962631051255919
+          ],
+          "seeds_with_zero_denominator": 0
+        },
+        {
+          "outcome": "sold_slot_rate",
+          "first_price": {
+            "num": "100000",
+            "den": "100000",
+            "value": 1.0
+          },
+          "second_price": {
+            "num": "100000",
+            "den": "100000",
+            "value": 1.0
+          },
+          "difference": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "seeds_with_zero_denominator": 0
+        }
+      ],
+      "repricing_changed_winners": 0
+    },
+    {
+      "name": "uniform_shading",
+      "description": "Every builder shades by the same mean share, without noise",
+      "totals": {
+        "first_price": {
+          "slots": 100000,
+          "sold": 100000,
+          "payments": 84816337,
+          "realized_value": 93150428,
+          "best_eligible_value": 93546261,
+          "builder_slots": 500000,
+          "submitted_bids": 484094,
+          "near_best_slots": 4229,
+          "near_best_wins": 2198,
+          "near_best_abstentions": 134,
+          "wins": [
+            34915,
+            34645,
+            13940,
+            13988,
+            2512
+          ]
+        },
+        "second_price": {
+          "slots": 100000,
+          "sold": 100000,
+          "payments": 81136538,
+          "realized_value": 93150448,
+          "best_eligible_value": 93546261,
+          "builder_slots": 500000,
+          "submitted_bids": 484094,
+          "near_best_slots": 4229,
+          "near_best_wins": 2199,
+          "near_best_abstentions": 134,
+          "wins": [
+            34908,
+            34641,
+            13938,
+            14000,
+            2513
+          ]
+        },
+        "repriced": {
+          "slots": 100000,
+          "sold": 100000,
+          "payments": 73883930,
+          "realized_value": 93150428,
+          "best_eligible_value": 93546261,
+          "builder_slots": 500000,
+          "submitted_bids": 484094,
+          "near_best_slots": 4229,
+          "near_best_wins": 2198,
+          "near_best_abstentions": 134,
+          "wins": [
+            34915,
+            34645,
+            13940,
+            13988,
+            2512
+          ]
+        }
+      },
+      "comparisons": [
+        {
+          "outcome": "small_builder_near_best_win_rate",
+          "first_price": {
+            "num": "2198",
+            "den": "4229",
+            "value": 0.5197446204776542
+          },
+          "second_price": {
+            "num": "2199",
+            "den": "4229",
+            "value": 0.5199810829983448
+          },
+          "difference": 0.00023646252069047056,
+          "interval": [
+            0.0,
+            0.0007309941520467836
+          ],
+          "seeds_with_zero_denominator": 0
+        },
+        {
+          "outcome": "participation_rate",
+          "first_price": {
+            "num": "484094",
+            "den": "500000",
+            "value": 0.968188
+          },
+          "second_price": {
+            "num": "484094",
+            "den": "500000",
+            "value": 0.968188
+          },
+          "difference": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "seeds_with_zero_denominator": 0
+        },
+        {
+          "outcome": "payment_per_slot",
+          "first_price": {
+            "num": "84816337",
+            "den": "100000",
+            "value": 848.16337
+          },
+          "second_price": {
+            "num": "81136538",
+            "den": "100000",
+            "value": 811.36538
+          },
+          "difference": -36.79799,
+          "interval": [
+            -37.33907,
+            -36.28656
+          ],
+          "seeds_with_zero_denominator": 0
+        },
+        {
+          "outcome": "allocation_efficiency",
+          "first_price": {
+            "num": "93150428",
+            "den": "93546261",
+            "value": 0.9957685855557605
+          },
+          "second_price": {
+            "num": "93150448",
+            "den": "93546261",
+            "value": 0.995768799353723
+          },
+          "difference": 2.137979624861757e-7,
+          "interval": [
+            1.1767019265755541e-7,
+            3.208439993910381e-7
+          ],
+          "seeds_with_zero_denominator": 0
+        },
+        {
+          "outcome": "sold_slot_rate",
+          "first_price": {
+            "num": "100000",
+            "den": "100000",
+            "value": 1.0
+          },
+          "second_price": {
+            "num": "100000",
+            "den": "100000",
+            "value": 1.0
+          },
+          "difference": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "seeds_with_zero_denominator": 0
+        }
+      ],
+      "repricing_changed_winners": 0
+    },
+    {
+      "name": "entry_cost",
+      "description": "Entering a slot costs 2 credits",
+      "totals": {
+        "first_price": {
+          "slots": 100000,
+          "sold": 99997,
+          "payments": 82911894,
+          "realized_value": 92931277,
+          "best_eligible_value": 93546261,
+          "builder_slots": 500000,
+          "submitted_bids": 425543,
+          "near_best_slots": 4229,
+          "near_best_wins": 2182,
+          "near_best_abstentions": 1631,
+          "wins": [
+            32437,
+            32200,
+            16288,
+            16339,
+            2733
+          ]
+        },
+        "second_price": {
+          "slots": 100000,
+          "sold": 99995,
+          "payments": 80221883,
+          "realized_value": 93007213,
+          "best_eligible_value": 93546261,
+          "builder_slots": 500000,
+          "submitted_bids": 375061,
+          "near_best_slots": 4229,
+          "near_best_wins": 0,
+          "near_best_abstentions": 4229,
+          "wins": [
+            35610,
+            35343,
+            14469,
+            14573,
+            0
+          ]
+        },
+        "repriced": {
+          "slots": 100000,
+          "sold": 99997,
+          "payments": 72698202,
+          "realized_value": 92931277,
+          "best_eligible_value": 93546261,
+          "builder_slots": 500000,
+          "submitted_bids": 425543,
+          "near_best_slots": 4229,
+          "near_best_wins": 2182,
+          "near_best_abstentions": 1631,
+          "wins": [
+            32437,
+            32200,
+            16288,
+            16339,
+            2733
+          ]
+        }
+      },
+      "comparisons": [
+        {
+          "outcome": "small_builder_near_best_win_rate",
+          "first_price": {
+            "num": "2182",
+            "den": "4229",
+            "value": 0.5159612201466067
+          },
+          "second_price": {
+            "num": "0",
+            "den": "4229",
+            "value": 0.0
+          },
+          "difference": -0.5159612201466067,
+          "interval": [
+            -0.5330285714285714,
+            -0.5
+          ],
+          "seeds_with_zero_denominator": 0
+        },
+        {
+          "outcome": "participation_rate",
+          "first_price": {
+            "num": "425543",
+            "den": "500000",
+            "value": 0.851086
+          },
+          "second_price": {
+            "num": "375061",
+            "den": "500000",
+            "value": 0.750122
+          },
+          "difference": -0.100964,
+          "interval": [
+            -0.101594,
+            -0.10034
+          ],
+          "seeds_with_zero_denominator": 0
+        },
+        {
+          "outcome": "payment_per_slot",
+          "first_price": {
+            "num": "82911894",
+            "den": "100000",
+            "value": 829.11894
+          },
+          "second_price": {
+            "num": "80221883",
+            "den": "100000",
+            "value": 802.21883
+          },
+          "difference": -26.90011,
+          "interval": [
+            -27.47534,
+            -26.35611
+          ],
+          "seeds_with_zero_denominator": 0
+        },
+        {
+          "outcome": "allocation_efficiency",
+          "first_price": {
+            "num": "92931277",
+            "den": "93546261",
+            "value": 0.9934258836919201
+          },
+          "second_price": {
+            "num": "93007213",
+            "den": "93546261",
+            "value": 0.9942376317958876
+          },
+          "difference": 0.0008117481039675118,
+          "interval": [
+            0.0007437728697067545,
+            0.0008823215433764805
+          ],
+          "seeds_with_zero_denominator": 0
+        },
+        {
+          "outcome": "sold_slot_rate",
+          "first_price": {
+            "num": "99997",
+            "den": "100000",
+            "value": 0.99997
+          },
+          "second_price": {
+            "num": "99995",
+            "den": "100000",
+            "value": 0.99995
+          },
+          "difference": -0.00002,
+          "interval": [
+            -0.00005,
+            0.0
+          ],
+          "seeds_with_zero_denominator": 0
+        }
+      ],
+      "repricing_changed_winners": 0
+    },
+    {
+      "name": "nonparticipation",
+      "description": "Each builder independently skips 20% of slots",
+      "totals": {
+        "first_price": {
+          "slots": 100000,
+          "sold": 99928,
+          "payments": 80621797,
+          "realized_value": 90109925,
+          "best_eligible_value": 93546261,
+          "builder_slots": 500000,
+          "submitted_bids": 387197,
+          "near_best_slots": 4229,
+          "near_best_wins": 2990,
+          "near_best_abstentions": 906,
+          "wins": [
+            29093,
+            29178,
+            17399,
+            17172,
+            7086
+          ]
+        },
+        "second_price": {
+          "slots": 100000,
+          "sold": 99928,
+          "payments": 76141202,
+          "realized_value": 90258833,
+          "best_eligible_value": 93546261,
+          "builder_slots": 500000,
+          "submitted_bids": 387197,
+          "near_best_slots": 4229,
+          "near_best_wins": 2046,
+          "near_best_abstentions": 906,
+          "wins": [
+            31625,
+            31646,
+            15932,
+            15876,
+            4849
+          ]
+        },
+        "repriced": {
+          "slots": 100000,
+          "sold": 99928,
+          "payments": 68852917,
+          "realized_value": 90109925,
+          "best_eligible_value": 93546261,
+          "builder_slots": 500000,
+          "submitted_bids": 387197,
+          "near_best_slots": 4229,
+          "near_best_wins": 2990,
+          "near_best_abstentions": 906,
+          "wins": [
+            29093,
+            29178,
+            17399,
+            17172,
+            7086
+          ]
+        }
+      },
+      "comparisons": [
+        {
+          "outcome": "small_builder_near_best_win_rate",
+          "first_price": {
+            "num": "2990",
+            "den": "4229",
+            "value": 0.707022936864507
+          },
+          "second_price": {
+            "num": "2046",
+            "den": "4229",
+            "value": 0.4838023173327028
+          },
+          "difference": -0.22322061953180422,
+          "interval": [
+            -0.23672883787661406,
+            -0.2107360525082044
+          ],
+          "seeds_with_zero_denominator": 0
+        },
+        {
+          "outcome": "participation_rate",
+          "first_price": {
+            "num": "387197",
+            "den": "500000",
+            "value": 0.774394
+          },
+          "second_price": {
+            "num": "387197",
+            "den": "500000",
+            "value": 0.774394
+          },
+          "difference": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "seeds_with_zero_denominator": 0
+        },
+        {
+          "outcome": "payment_per_slot",
+          "first_price": {
+            "num": "80621797",
+            "den": "100000",
+            "value": 806.21797
+          },
+          "second_price": {
+            "num": "76141202",
+            "den": "100000",
+            "value": 761.41202
+          },
+          "difference": -44.80595,
+          "interval": [
+            -45.51375,
+            -44.05852
+          ],
+          "seeds_with_zero_denominator": 0
+        },
+        {
+          "outcome": "allocation_efficiency",
+          "first_price": {
+            "num": "90109925",
+            "den": "93546261",
+            "value": 0.9632659182391052
+          },
+          "second_price": {
+            "num": "90258833",
+            "den": "93546261",
+            "value": 0.9648577295889998
+          },
+          "difference": 0.0015918113498945726,
+          "interval": [
+            0.0015442507163563853,
+            0.001640740904451921
+          ],
+          "seeds_with_zero_denominator": 0
+        },
+        {
+          "outcome": "sold_slot_rate",
+          "first_price": {
+            "num": "99928",
+            "den": "100000",
+            "value": 0.99928
+          },
+          "second_price": {
+            "num": "99928",
+            "den": "100000",
+            "value": 0.99928
+          },
+          "difference": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "seeds_with_zero_denominator": 0
+        }
+      ],
+      "repricing_changed_winners": 0
+    },
+    {
+      "name": "coordinated_pair",
+      "description": "Synthetic: Alpha and Bravo never bid against each other",
+      "totals": {
+        "first_price": {
+          "slots": 100000,
+          "sold": 100000,
+          "payments": 82992303,
+          "realized_value": 92987233,
+          "best_eligible_value": 93546261,
+          "builder_slots": 500000,
+          "submitted_bids": 390565,
+          "near_best_slots": 4229,
+          "near_best_wins": 3587,
+          "near_best_abstentions": 134,
+          "wins": [
+            31997,
+            31735,
+            15873,
+            15910,
+            4485
+          ]
+        },
+        "second_price": {
+          "slots": 100000,
+          "sold": 100000,
+          "payments": 78280128,
+          "realized_value": 93150448,
+          "best_eligible_value": 93546261,
+          "builder_slots": 500000,
+          "submitted_bids": 390565,
+          "near_best_slots": 4229,
+          "near_best_wins": 2199,
+          "near_best_abstentions": 134,
+          "wins": [
+            34908,
+            34641,
+            13938,
+            14000,
+            2513
+          ]
+        },
+        "repriced": {
+          "slots": 100000,
+          "sold": 100000,
+          "payments": 71273618,
+          "realized_value": 92987233,
+          "best_eligible_value": 93546261,
+          "builder_slots": 500000,
+          "submitted_bids": 390565,
+          "near_best_slots": 4229,
+          "near_best_wins": 3587,
+          "near_best_abstentions": 134,
+          "wins": [
+            31997,
+            31735,
+            15873,
+            15910,
+            4485
+          ]
+        }
+      },
+      "comparisons": [
+        {
+          "outcome": "small_builder_near_best_win_rate",
+          "first_price": {
+            "num": "3587",
+            "den": "4229",
+            "value": 0.8481910617167179
+          },
+          "second_price": {
+            "num": "2199",
+            "den": "4229",
+            "value": 0.5199810829983448
+          },
+          "difference": -0.32820997871837315,
+          "interval": [
+            -0.34228504122497055,
+            -0.31528363806844817
+          ],
+          "seeds_with_zero_denominator": 0
+        },
+        {
+          "outcome": "participation_rate",
+          "first_price": {
+            "num": "390565",
+            "den": "500000",
+            "value": 0.78113
+          },
+          "second_price": {
+            "num": "390565",
+            "den": "500000",
+            "value": 0.78113
+          },
+          "difference": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "seeds_with_zero_denominator": 0
+        },
+        {
+          "outcome": "payment_per_slot",
+          "first_price": {
+            "num": "82992303",
+            "den": "100000",
+            "value": 829.92303
+          },
+          "second_price": {
+            "num": "78280128",
+            "den": "100000",
+            "value": 782.80128
+          },
+          "difference": -47.12175,
+          "interval": [
+            -47.7457,
+            -46.51881
+          ],
+          "seeds_with_zero_denominator": 0
+        },
+        {
+          "outcome": "allocation_efficiency",
+          "first_price": {
+            "num": "92987233",
+            "den": "93546261",
+            "value": 0.9940240476313639
+          },
+          "second_price": {
+            "num": "93150448",
+            "den": "93546261",
+            "value": 0.995768799353723
+          },
+          "difference": 0.0017447517223590583,
+          "interval": [
+            0.0016965222953115504,
+            0.0017975999159756814
+          ],
+          "seeds_with_zero_denominator": 0
+        },
+        {
+          "outcome": "sold_slot_rate",
+          "first_price": {
+            "num": "100000",
+            "den": "100000",
+            "value": 1.0
+          },
+          "second_price": {
+            "num": "100000",
+            "den": "100000",
+            "value": 1.0
+          },
+          "difference": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "seeds_with_zero_denominator": 0
+        }
+      ],
+      "repricing_changed_winners": 0
+    }
+  ]
+}

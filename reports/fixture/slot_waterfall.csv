@@ -1,0 +1,73 @@
+withheld_relay,day,status,slots
+(none),2025-03-10,conflicting_builder_key,9
+(none),2025-03-10,no_canonical_row,7003
+(none),2025-03-10,no_delivery_observed,21
+(none),2025-03-10,win,167
+(none),2025-03-11,conflicting_builder_key,7
+(none),2025-03-11,no_canonical_row,6999
+(none),2025-03-11,no_delivery_observed,14
+(none),2025-03-11,win,180
+(none),2025-03-12,partition_missing,7200
+Aestus,2025-03-10,conflicting_builder_key,9
+Aestus,2025-03-10,no_canonical_row,7003
+Aestus,2025-03-10,no_delivery_observed,22
+Aestus,2025-03-10,win,166
+Aestus,2025-03-11,conflicting_builder_key,7
+Aestus,2025-03-11,no_canonical_row,6999
+Aestus,2025-03-11,no_delivery_observed,16
+Aestus,2025-03-11,win,178
+Aestus,2025-03-12,partition_missing,7200
+Agnostic Gnosis,2025-03-10,conflicting_builder_key,9
+Agnostic Gnosis,2025-03-10,no_canonical_row,7003
+Agnostic Gnosis,2025-03-10,no_delivery_observed,21
+Agnostic Gnosis,2025-03-10,win,167
+Agnostic Gnosis,2025-03-11,conflicting_builder_key,7
+Agnostic Gnosis,2025-03-11,no_canonical_row,6999
+Agnostic Gnosis,2025-03-11,no_delivery_observed,14
+Agnostic Gnosis,2025-03-11,win,180
+Agnostic Gnosis,2025-03-12,partition_missing,7200
+BloXroute Max Profit,2025-03-10,conflicting_builder_key,5
+BloXroute Max Profit,2025-03-10,no_canonical_row,7003
+BloXroute Max Profit,2025-03-10,no_delivery_observed,29
+BloXroute Max Profit,2025-03-10,win,163
+BloXroute Max Profit,2025-03-11,conflicting_builder_key,6
+BloXroute Max Profit,2025-03-11,no_canonical_row,6999
+BloXroute Max Profit,2025-03-11,no_delivery_observed,23
+BloXroute Max Profit,2025-03-11,win,172
+BloXroute Max Profit,2025-03-12,partition_missing,7200
+BloXroute Regulated,2025-03-10,conflicting_builder_key,8
+BloXroute Regulated,2025-03-10,no_canonical_row,7003
+BloXroute Regulated,2025-03-10,no_delivery_observed,25
+BloXroute Regulated,2025-03-10,win,164
+BloXroute Regulated,2025-03-11,conflicting_builder_key,5
+BloXroute Regulated,2025-03-11,no_canonical_row,6999
+BloXroute Regulated,2025-03-11,no_delivery_observed,18
+BloXroute Regulated,2025-03-11,win,178
+BloXroute Regulated,2025-03-12,partition_missing,7200
+Flashbots,2025-03-10,conflicting_builder_key,9
+Flashbots,2025-03-10,no_canonical_row,7003
+Flashbots,2025-03-10,no_delivery_observed,23
+Flashbots,2025-03-10,win,165
+Flashbots,2025-03-11,conflicting_builder_key,7
+Flashbots,2025-03-11,no_canonical_row,6999
+Flashbots,2025-03-11,no_delivery_observed,17
+Flashbots,2025-03-11,win,177
+Flashbots,2025-03-12,partition_missing,7200
+Titan Relay,2025-03-10,conflicting_builder_key,9
+Titan Relay,2025-03-10,no_canonical_row,7003
+Titan Relay,2025-03-10,no_delivery_observed,28
+Titan Relay,2025-03-10,win,160
+Titan Relay,2025-03-11,conflicting_builder_key,6
+Titan Relay,2025-03-11,no_canonical_row,6999
+Titan Relay,2025-03-11,no_delivery_observed,22
+Titan Relay,2025-03-11,win,173
+Titan Relay,2025-03-12,partition_missing,7200
+Ultra Sound,2025-03-10,conflicting_builder_key,1
+Ultra Sound,2025-03-10,no_canonical_row,7003
+Ultra Sound,2025-03-10,no_delivery_observed,78
+Ultra Sound,2025-03-10,win,118
+Ultra Sound,2025-03-11,conflicting_builder_key,4
+Ultra Sound,2025-03-11,no_canonical_row,6999
+Ultra Sound,2025-03-11,no_delivery_observed,64
+Ultra Sound,2025-03-11,win,133
+Ultra Sound,2025-03-12,partition_missing,7200

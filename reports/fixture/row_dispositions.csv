@@ -1,0 +1,12 @@
+day,reason,rows
+2025-03-10,agreeing_relay,188
+2025-03-10,conflicting_builder_key,23
+2025-03-10,no_canonical_row,2
+2025-03-10,repeated_observation,1452
+2025-03-10,unrecorded_value_superseded,672
+2025-03-10,win,167
+2025-03-11,agreeing_relay,184
+2025-03-11,conflicting_builder_key,23
+2025-03-11,repeated_observation,1439
+2025-03-11,unrecorded_value_superseded,692
+2025-03-11,win,180
