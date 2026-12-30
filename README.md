@@ -71,6 +71,10 @@ Deviations from the specification:
 - Simulated behaviour is stipulated, not fitted and not an equilibrium. The primary result follows from the shading assumption.
 - The dashboard has no automated browser test. Its logic is tested in Node and its pages were checked by eye.
 
+## Code licence
+
+The original code is licensed under [Apache 2.0](LICENSE). The Xatu data has its own licence below.
+
 ## Data licence
 
 Xatu dataset by [ethPandaOps](https://github.com/ethpandaops/xatu-data), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). `tests/fixtures/slice` holds selected columns of 400 slots plus 100 canonical rows, re-encoded. The reports are aggregates and filtered rows.
